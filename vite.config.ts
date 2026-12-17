@@ -25,13 +25,7 @@ export default defineConfig(({ command, mode }) => {
       ...(command === "build"
         ? [
             nitro({
-              preset: "cloudflare-module",
-              output: {
-                dir: ".output",
-                serverDir: ".output/server",
-                publicDir: ".output/public",
-              },
-              cloudflare: { nodeCompat: true, deployConfig: true },
+              preset: "vercel",
             }),
           ]
         : []),
